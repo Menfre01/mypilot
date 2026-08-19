@@ -2,6 +2,7 @@ import { spawn as spawnPty, type IPty } from 'node-pty';
 import { execFileSync, type ChildProcess } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import type { SessionMode, SessionSource } from '../../shared/protocol.js';
+import path from 'node:path';
 
 function resolveClaudeBin(): string {
   try {
@@ -106,7 +107,7 @@ export class ClaudeProcessManager extends EventEmitter {
     let bestEntry: T | undefined;
     let bestTime = -Infinity;
     for (const [id, entry] of map) {
-      if (entry.cwd === cwd) {
+      if (path.normalize(entry.cwd) === path.normalize(cwd)) {
         const time = getTime(entry);
         if (time > bestTime) {
           bestId = id;
